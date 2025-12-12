@@ -1,0 +1,38 @@
+package jUnitpkg;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Login2 {
+	
+	ChromeDriver driver;
+	
+	@Before
+	public void setUp() {
+		
+		driver=new ChromeDriver();
+		driver.get("https://practicetestautomation.com/practice-test-login/");
+		driver.manage().window().maximize();
+	}
+	
+	@Test
+	public void login() {
+		
+		WebElement username=driver.findElement(By.id("username"));
+		username.sendKeys("student");
+		
+		WebElement password=driver.findElement(By.id("password"));
+		password.sendKeys("Password123");
+		
+		WebElement login=driver.findElement(By.id("submit"));
+		login.click();		
+	}
+
+//  @After
+//  public void main tearDown() {
+//	driver.quit();
+//	}
+}
